@@ -8,11 +8,11 @@ class Solution {
         int right = m*n-1;
          
         while(left<=right){
-            int mid =  (right+left)/2;
-
+            int mid =left+(right-left)/2;
+                 
             int row = mid/n;
             int col = mid%n;
-            
+           
             if(matrix[row][col]== target){
                 return true;
             }
