@@ -10,10 +10,12 @@ class Solution {
 
             if (matrix[left][right]==target){
                 return true;
-            }else if (matrix[left][right]<target){
+            }else if (matrix[left][right]>target){
+                right--;
+            }
+            else {
                 left++;
             }
-            else right--;
         }
         return false;
 
