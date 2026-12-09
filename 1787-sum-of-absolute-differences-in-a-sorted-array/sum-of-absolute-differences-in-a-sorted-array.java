@@ -1,22 +1,17 @@
-
-
 class Solution {
-    public int[] getSumAbsoluteDifferences(int[] nums) {
-        int n = nums.length;
-        int A = 0, B = 0;
-        for (int x : nums) {
-            B += x;
+    public int[] getSumAbsoluteDifferences(int[] arr) {
+        int sum=0;
+        for(int a:arr) sum+=a;
+        int res[]=new int[arr.length];
+        int l=0,r=sum;
+        for(int i=0;i<arr.length;i++)
+        {
+            int cur=arr[i];
+            r-=cur;
+            res[i]=cur * i - l + r - cur * (arr.length - i -1);
+            l+=cur;
         }
-
-        int[] ans = new int[n];
-        int i = 0;
-        for (int x : nums) {
-            ans[i] = (2 * i - n) * x + B - A;
-            A += x;
-            B -= x;
-            i++;
-        }
-        return ans;
+        return res;
     }
 }
 
