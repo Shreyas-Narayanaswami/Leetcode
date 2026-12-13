@@ -1,13 +1,16 @@
 class Solution {
     public String[] sortPeople(String[] names, int[] heights) {
-        Map<Integer,String> mp = new TreeMap<>((a,b) -> b-a);
-        for(int i=0; i<heights.length; i++){
-            mp.put(heights[i] , names[i]);
+        HashMap<Integer,String> map=new HashMap<>();
+            for( int j=0;j<heights.length;j++){
+                map.put(heights[j],names[j]);
+            }
+        Arrays.sort(heights);
+        String[] result = new String[heights.length];
+        int index = 0;
+        for (int i = heights.length - 1; i >= 0; i--) {
+            result[index] = map.get(heights[i]);
+            index++;
         }
-        int i = 0;
-        for(String s:mp.values()){
-            names[i++] = s;
-        }
-        return names;
+        return result;
     }
 }
