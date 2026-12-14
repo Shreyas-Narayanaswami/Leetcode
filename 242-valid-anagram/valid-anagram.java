@@ -12,7 +12,7 @@ class Solution {
             freq1[ch-97]=freq1[ch-97]-1;
         }
         for(int i=0;i<freq1.length;i++){
-            if (freq1[i]!=freq2[i]){
+            if (freq1[i]!=0){
                 return false;
             }
         }
