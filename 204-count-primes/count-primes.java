@@ -1,7 +1,10 @@
 class Solution {
     public int countPrimes(int n) {
-        boolean[] isPrime=new boolean[n+1];
+         if (n <= 2) {
+            return 0;
+        }
         int count=0;
+        boolean[] isPrime=new boolean[n+1];
         Arrays.fill(isPrime,true);
         for(int i=2;i <=(int)Math.sqrt(n);i++){
             if(isPrime[i]){ // if it is true 
@@ -15,6 +18,5 @@ class Solution {
                 if(isPrime[i]) count++;
             }
             return count;
-        
     }
 }
