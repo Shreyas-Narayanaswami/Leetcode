@@ -2,8 +2,7 @@ class Solution {
     public int[] sortedSquares(int[] arr) {
         int n=arr.length;
         for(int i=0;i<n;i++){
-            int m=Math.abs(arr[i]);
-            arr[i]=m*m;
+            arr[i]=Math.abs(arr[i]*arr[i]);    
         }
         Arrays.sort(arr);
         return arr;
